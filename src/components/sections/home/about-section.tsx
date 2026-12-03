@@ -10,7 +10,7 @@ const facts = [
   { label: "Located in", value: "People's Colony" },
   { label: "Classes", value: "1 to 12" },
   { label: "Students", value: "Boys & girls" },
-  { label: "Serving families", value: "Since 2006" },
+  { label: "Serving families", value: `Since ${siteConfig.established}` },
 ];
 
 export function AboutSection() {
