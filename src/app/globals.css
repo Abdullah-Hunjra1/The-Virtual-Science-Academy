@@ -102,3 +102,21 @@
     padding-block: 6rem;
   }
 }
+
+@keyframes line-rise {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@utility line-rise {
+  animation: line-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1)
+    var(--line-delay, 0s) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
