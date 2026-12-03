@@ -1,0 +1,168 @@
+---
+description: Permanent project instructions for The Virtual Science Academy website.
+alwaysApply: true
+---
+
+# Project Overview
+
+Build a premium, modern, professional website for The Virtual Science Academy.
+
+IMPORTANT:
+- This is a physical educational institute in Gujranwala, Pakistan.
+- It is NOT an online academy.
+- Do not advertise online classes, virtual lessons, recorded lectures, or LMS features.
+- The academy provides education for boys and girls from Class 1 to Class 12.
+- The website's initial purpose is marketing, information, and student admissions.
+
+# Technology Stack
+
+Use the following technologies:
+
+- Next.js (App Router)
+- React
+- TypeScript
+- Tailwind CSS
+- Framer Motion
+- Lucide React
+- React Hook Form
+- Zod
+
+Use the existing installed versions and project configuration.
+
+# Coding Standards
+
+- Write clean, readable, maintainable code.
+- Use reusable and modular components.
+- Use TypeScript properly.
+- Avoid unnecessary use of `any`.
+- Follow consistent naming conventions.
+- Separate UI components, data, types, and utilities.
+- Avoid duplicated code.
+- Avoid unnecessary dependencies.
+- Do not put the entire application in one component.
+- Keep components focused and reusable.
+- Prefer Server Components unless client-side interactivity is needed.
+- Use Client Components only when necessary.
+
+# Design Direction
+
+- Primary brand direction: Blue and White.
+- Use a premium educational institution aesthetic.
+- Use clean layouts, professional typography, and consistent spacing.
+- Use subtle animations where they improve the experience.
+- Avoid excessive gradients, glassmorphism, and distracting effects.
+- Avoid generic AI-generated website designs.
+- Make the website visually attractive and trustworthy.
+- Prioritize mobile-first responsive design.
+- Use genuine academy photography when provided.
+- Do not invent photos, awards, achievements, or credentials.
+
+# Website Language
+
+- All website content must be in English.
+- Use clear, professional, natural, human-written copy.
+- Avoid unnecessary marketing exaggerations.
+
+# Website Pages
+
+Plan the following pages:
+
+1. Home
+2. About Us
+3. Academics
+4. Faculty
+5. Admissions
+6. Apply Now
+7. Gallery
+8. FAQs
+9. Contact Us
+
+Use reusable layouts and shared components.
+
+# Global Components
+
+Create reusable components for:
+
+- Header and navigation
+- Footer
+- WhatsApp floating contact button
+- Buttons
+- Container
+- Section headings
+- Cards
+- Forms
+- Shared UI elements
+
+The WhatsApp button must appear on every page and remain fixed at the bottom-right.
+
+Do not invent a WhatsApp number. Keep contact information configurable until confirmed.
+
+# Academic Programs
+
+The academy provides education for:
+
+- Primary: Class 1–5
+- Middle: Class 6–8
+- Matric: Class 9–10
+- Intermediate: Class 11–12
+- Supplementary examination preparation
+
+Represent academic information clearly and accurately.
+
+# Admissions
+
+The website must offer two admission options:
+
+1. Online admission form.
+2. Visit the physical academy campus to apply in person.
+
+The online form must include proper validation.
+
+Never display a fake success message or claim that an application was submitted unless a real backend/API confirms successful submission.
+
+Keep the form architecture ready for secure backend integration.
+
+# Accuracy Rules
+
+- Never invent academy contact details.
+- Never invent faculty names or qualifications.
+- Never invent government approvals or certifications.
+- Never invent testimonials, student results, or statistics.
+- Use placeholders where information has not been provided.
+- Keep academy information easy to update.
+
+# SEO and Performance
+
+- Use proper page titles and meta descriptions.
+- Use semantic HTML.
+- Follow accessibility best practices.
+- Optimize images.
+- Maintain good performance.
+- Use descriptive URLs.
+- Ensure responsive layouts on mobile, tablet, and desktop.
+
+# Development Workflow
+
+- Work in small, clearly defined phases.
+- Before making changes, inspect the existing project structure.
+- Do not rewrite unrelated files.
+- Reuse existing components wherever possible.
+- Explain important changes briefly.
+- Check for TypeScript and lint errors after implementation.
+- Do not claim something is complete unless it has been implemented and verified.
+- Ask before making major architectural changes.
+
+# Future Expandability
+
+Keep the architecture scalable for possible future features:
+
+- Student portal
+- Parent portal
+- Teacher portal
+- Attendance management
+- Results management
+- Fee management
+- Admin dashboard
+
+These features are NOT part of the initial website scope.
+Do not implement them unless explicitly requested.
