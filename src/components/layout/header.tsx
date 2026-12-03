@@ -8,7 +8,13 @@ import { Container } from "@/components/ui/container";
 import { siteConfig } from "@/data/site";
 
 export function Header() {
-  const { contact, location, name } = siteConfig;
+  const { contact, established, name } = siteConfig;
+
+  // Stacked lockup like the signboard: "The Virtual" small, "Science Academy" large.
+  // If the name ever has fewer than three words, it is shown on one line instead.
+  const words = name.split(" ");
+  const lead = words.length > 2 ? words.slice(0, 2).join(" ") : null;
+  const main = lead ? words.slice(2).join(" ") : name;
 
   return (
     <>
@@ -24,21 +30,33 @@ export function Header() {
             {contact.phone}
           </a>
           <p className="hidden text-white/70 sm:block">
-            Since 2006 · Classes 1 to 12 · Boys and girls
+            Since {established} · Classes 1 to 12 · Boys and girls
           </p>
         </Container>
       </div>
 
       <header className="sticky top-0 z-40 border-b border-line bg-white">
-        <Container className="flex h-[4.5rem] items-center justify-between gap-4 lg:h-20">
-          <Link href="/" className="flex min-w-0 items-center gap-3.5">
+        <Container className="flex h-[4.5rem] items-center justify-between gap-2 sm:gap-4 lg:h-20">
+          <Link
+            href="/"
+            aria-label={name}
+            className="flex min-w-0 items-center gap-2.5 sm:gap-3.5"
+          >
             <LogoMark />
             <span className="min-w-0">
-              <span className="block truncate font-serif text-base leading-tight font-semibold text-navy sm:text-lg">
-                {name}
-              </span>
-              <span className="mt-0.5 block text-[0.6875rem] font-semibold tracking-[0.16em] text-muted uppercase">
-                {location.city}
+              {lead ? (
+                <span className="block text-[0.6875rem] leading-none font-semibold tracking-[0.22em] text-muted uppercase">
+                  {lead}
+                </span>
+              ) : null}
+              <span
+                className={
+                  lead
+                    ? "mt-1 block font-serif text-[0.95rem] leading-tight font-semibold text-navy sm:text-xl"
+                    : "block font-serif text-[0.95rem] leading-tight font-semibold text-navy sm:text-xl"
+                }
+              >
+                {main}
               </span>
             </span>
           </Link>

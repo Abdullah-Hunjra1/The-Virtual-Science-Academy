@@ -10,7 +10,7 @@ const linkClass =
   "inline-flex items-center gap-1.5 text-white/80 transition-colors hover:text-white";
 
 export function Footer() {
-  const { contact, location, name, description } = siteConfig;
+  const { contact, established, location, name, description } = siteConfig;
 
   const mapUrl = contact.address
     ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.address)}`
@@ -51,7 +51,7 @@ export function Footer() {
                 {name}
               </p>
               <p className="mt-0.5 text-[0.6875rem] font-semibold tracking-[0.16em] text-accent uppercase">
-                Since 2006 · {location.city}
+                Since {established} · {location.city}
               </p>
             </div>
           </div>
@@ -183,7 +183,7 @@ export function Footer() {
       </Container>
 
       <div className="relative border-t border-white/10">
-        <Container className="flex flex-col gap-1.5 py-5 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
+        <Container className="flex flex-col gap-1.5 pt-5 pb-24 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between xl:pb-5">
           <p>© 2026 {name}. All rights reserved.</p>
           <p>
             {location.city}, {location.country}

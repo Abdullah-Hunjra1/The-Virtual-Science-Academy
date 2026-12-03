@@ -8,25 +8,13 @@ function WhatsAppIcon() {
   );
 }
 
+// WhatsApp's official brand green (#25D366) with a white glyph.
+// The white outline shows on the navy footer, the navy ring shows on white pages.
 const buttonClassName =
-  "fixed right-4 bottom-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#128C7E] text-white shadow-lg transition-colors hover:bg-[#0f756a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:right-6 sm:bottom-6";
+  "fixed right-4 bottom-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-colors hover:bg-[#1fb859] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white focus-visible:ring-2 focus-visible:ring-navy sm:right-6 sm:bottom-6 print:hidden";
 
 export function WhatsAppButton() {
-  const number = siteConfig.contact.whatsapp?.replace(/\D/g, "");
-
-  if (!number) {
-    return (
-      <button
-        type="button"
-        disabled
-        className={`${buttonClassName} cursor-not-allowed opacity-70 hover:bg-[#128C7E]`}
-        aria-label="WhatsApp number not configured yet"
-        title="WhatsApp number not configured yet"
-      >
-        <WhatsAppIcon />
-      </button>
-    );
-  }
+  const number = siteConfig.contact.whatsapp.replace(/\D/g, "");
 
   return (
     <a
@@ -34,7 +22,7 @@ export function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       className={buttonClassName}
-      aria-label="Chat with The Virtual Science Academy on WhatsApp"
+      aria-label="Chat with The Virtual Science Academy on WhatsApp (opens in a new tab)"
     >
       <WhatsAppIcon />
     </a>
