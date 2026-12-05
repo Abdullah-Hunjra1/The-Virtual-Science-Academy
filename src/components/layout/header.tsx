@@ -2,19 +2,13 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Phone } from "lucide-react";
 
-import { LogoMark } from "@/components/layout/logo-mark";
+import { Logo } from "@/components/layout/logo";
 import { MainNav } from "@/components/layout/main-nav";
 import { Container } from "@/components/ui/container";
 import { siteConfig } from "@/data/site";
 
 export function Header() {
-  const { contact, established, name } = siteConfig;
-
-  // Stacked lockup like the signboard: "The Virtual" small, "Science Academy" large.
-  // If the name ever has fewer than three words, it is shown on one line instead.
-  const words = name.split(" ");
-  const lead = words.length > 2 ? words.slice(0, 2).join(" ") : null;
-  const main = lead ? words.slice(2).join(" ") : name;
+  const { contact, established } = siteConfig;
 
   return (
     <>
@@ -36,29 +30,13 @@ export function Header() {
       </div>
 
       <header className="sticky top-0 z-40 border-b border-line bg-white">
-        <Container className="flex h-[4.5rem] items-center justify-between gap-2 sm:gap-4 lg:h-20">
-          <Link
-            href="/"
-            aria-label={name}
-            className="flex min-w-0 items-center gap-2.5 sm:gap-3.5"
-          >
-            <LogoMark />
-            <span className="min-w-0">
-              {lead ? (
-                <span className="block text-[0.6875rem] leading-none font-semibold tracking-[0.22em] text-muted uppercase">
-                  {lead}
-                </span>
-              ) : null}
-              <span
-                className={
-                  lead
-                    ? "mt-1 block font-serif text-[0.95rem] leading-tight font-semibold text-navy sm:text-xl"
-                    : "block font-serif text-[0.95rem] leading-tight font-semibold text-navy sm:text-xl"
-                }
-              >
-                {main}
-              </span>
-            </span>
+        <Container className="flex h-16 items-center justify-between gap-3 sm:gap-4 lg:h-[4.5rem]">
+          {/* The logo may shrink on very small phones so Apply Now always fits */}
+          <Link href="/" className="flex min-w-0 shrink items-center">
+            <Logo
+              eager
+              className="w-[36vw] max-w-full sm:w-50 lg:w-60 xl:w-56"
+            />
           </Link>
 
           <Suspense

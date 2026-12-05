@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 
-import { LogoMark } from "@/components/layout/logo-mark";
+import { Logo } from "@/components/layout/logo";
 import { Container } from "@/components/ui/container";
 import { applyPath, mainNavigation } from "@/data/navigation";
 import { siteConfig } from "@/data/site";
@@ -10,7 +10,7 @@ const linkClass =
   "inline-flex items-center gap-1.5 text-white/80 transition-colors hover:text-white";
 
 export function Footer() {
-  const { contact, established, location, name, description } = siteConfig;
+  const { contact, description, established, location, name } = siteConfig;
 
   const mapUrl = contact.address
     ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.address)}`
@@ -29,33 +29,20 @@ export function Footer() {
     : undefined;
 
   return (
-    <footer className="relative mt-auto overflow-hidden bg-navy text-white">
+    <footer className="mt-auto bg-navy text-white">
       {/* Gold hairline on top */}
       <div aria-hidden="true" className="h-px w-full bg-accent/60" />
 
-      {/* Oversized monogram watermark */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-4 -bottom-10 select-none font-serif text-[9rem] leading-none font-semibold tracking-tight text-white/[0.04] sm:text-[14rem] lg:text-[18rem]"
-      >
-        VSA
-      </span>
-
-      <Container className="relative grid gap-12 py-16 md:grid-cols-12 lg:py-20">
+      <Container className="grid gap-12 py-14 md:grid-cols-12 lg:py-16">
         {/* Brand */}
         <div className="md:col-span-12 lg:col-span-5">
-          <div className="flex items-center gap-3.5">
-            <LogoMark tone="light" />
-            <div>
-              <p className="font-serif text-xl leading-tight font-semibold">
-                {name}
-              </p>
-              <p className="mt-0.5 text-[0.6875rem] font-semibold tracking-[0.16em] text-accent uppercase">
-                Since {established} · {location.city}
-              </p>
-            </div>
-          </div>
-          <p className="mt-6 max-w-md text-sm leading-7 text-white/70">
+          <Link href="/" className="inline-block max-w-full">
+            <Logo tone="light" className="w-58 max-w-full sm:w-60" />
+          </Link>
+          <p className="mt-5 text-[0.6875rem] font-semibold tracking-[0.16em] text-accent uppercase">
+            Since {established} · {location.city}
+          </p>
+          <p className="mt-3 max-w-md text-sm leading-7 text-white/70">
             {description}
           </p>
         </div>
@@ -141,6 +128,7 @@ export function Footer() {
                   className="text-white/80 transition-colors hover:text-white"
                 >
                   Chat on WhatsApp
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>
             ) : null}
@@ -175,6 +163,7 @@ export function Footer() {
                   className="text-white/80 transition-colors hover:text-white"
                 >
                   Instagram · @{instagramHandle}
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>
             ) : null}
@@ -182,7 +171,7 @@ export function Footer() {
         </div>
       </Container>
 
-      <div className="relative border-t border-white/10">
+      <div className="border-t border-white/10">
         <Container className="flex flex-col gap-1.5 pt-5 pb-24 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between xl:pb-5">
           <p>© 2026 {name}. All rights reserved.</p>
           <p>
